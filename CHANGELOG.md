@@ -1,8 +1,14 @@
 # Changelog
 
-All notable changes to TidyDisk are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are `major.minor`, as shown in the app and on the [Releases](https://github.com/prateekcode/tidydisk/releases) page.
+All notable changes to TidyDisk are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are `major.minor` (plus a patch number for fix-only releases), as shown in the app and on the [Releases](https://github.com/prateekcode/tidydisk/releases) page.
 
 ## [Unreleased]
+
+## [2.1.1] - 2026-12-07
+
+### Fixed
+
+- The window's close, minimise and zoom buttons were hidden behind the top bar on macOS 27 and could not be clicked.
 
 ## [2.1] - 2026-11-26
 
@@ -65,7 +71,8 @@ First public release.
 - Menu bar item with free space, a one-click scan and an optional weekly scan with a notification.
 - Homebrew cask: `brew install --cask prateekcode/tap/tidydisk`.
 
-[Unreleased]: https://github.com/prateekcode/tidydisk/compare/v2.1...HEAD
+[Unreleased]: https://github.com/prateekcode/tidydisk/compare/v2.1.1...HEAD
+[2.1.1]: https://github.com/prateekcode/tidydisk/compare/v2.1...v2.1.1
 [2.1]: https://github.com/prateekcode/tidydisk/compare/v2.0...v2.1
 [2.0]: https://github.com/prateekcode/tidydisk/compare/v1.1...v2.0
 [1.1]: https://github.com/prateekcode/tidydisk/compare/v1.0...v1.1
