@@ -155,6 +155,8 @@ private struct WindowChrome: NSViewRepresentable {
     func updateNSView(_ nsView: NSView, context: Context) {}
 
     final class ChromeView: NSView {
+        private var observing = false
+
         override func viewDidMoveToWindow() {
             super.viewDidMoveToWindow()
             guard let window else { return }
@@ -169,6 +171,29 @@ private struct WindowChrome: NSViewRepresentable {
             window.toolbarStyle = .unified
             window.backgroundColor = NSColor(Theme.bg)
             window.isMovableByWindowBackground = false
+            Self.raiseTitlebar(in: window)
+            // SwiftUI may re-add its hosting view after this pass; re-check once it settles,
+            // and whenever the window is re-laid out (resize, full screen, key changes).
+            DispatchQueue.main.async { Self.raiseTitlebar(in: window) }
+            guard !observing else { return }
+            observing = true
+            for name in [NSWindow.didBecomeKeyNotification, NSWindow.didResizeNotification,
+                         NSWindow.didExitFullScreenNotification] {
+                NotificationCenter.default.addObserver(forName: name, object: window, queue: .main) { _ in
+                    MainActor.assumeIsolated { Self.raiseTitlebar(in: window) }
+                }
+            }
+        }
+
+        /// On macOS 27 a hidden-title-bar SwiftUI window stacks its hosting view above the
+        /// title-bar container, so our top bar paints over the close / minimise / zoom buttons
+        /// and swallows their clicks. Keep the container on top; it lets clicks elsewhere
+        /// through to the tabs underneath.
+        static func raiseTitlebar(in window: NSWindow) {
+            guard let container = window.standardWindowButton(.closeButton)?.superview?.superview,
+                  let frame = container.superview,
+                  frame.subviews.last !== container else { return }
+            frame.addSubview(container, positioned: .above, relativeTo: nil)
         }
     }
 }
